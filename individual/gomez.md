@@ -11,4 +11,3 @@ Una clase es una plantilla que define los atributos y métodos. Un objeto es una
 
 Por ejemplo, Coche sería la clase y un coche rojo concreto sería un objeto.
 
-asfdjafjawfhawhh0
