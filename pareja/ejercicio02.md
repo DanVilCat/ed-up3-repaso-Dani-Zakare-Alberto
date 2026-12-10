@@ -1,13 +1,13 @@
 # Ejercicio 2: Detectives UML
 
-## 1 y 2. Errores detectados y justificación
+## Errores detectados y justificación
 
-1. **`ContenidoMultimedia` no es abstracta:** El enunciado exige que *"no se pueden crear contenidos multimedia genéricos"*, pero aparece como clase concreta (`C`). Debe declararse como `abstract`.
-2. **El método `reproducir()` no es abstracto en la superclase:** Si *"cada tipo de contenido se reproduce de una manera diferente"*, `reproducir()` en `ContenidoMultimedia` debe ser abstracto para obligar a `Cancion` y `Podcast` a implementarlo.
-3. **Falta de encapsulación en `ContenidoMultimedia`:** Los atributos `titulo` y `duracion` tienen visibilidad pública (`+`), incumpliendo que *"los atributos deben estar encapsulados"*. Deben ser privados (`-`) o protegidos (`#`).
-4. **Duplicación de atributos en las subclases:** `Cancion` y `Podcast` vuelven a declarar `-titulo: String` y `-duracion: int`, cuando ya los heredan de `ContenidoMultimedia`. Deben eliminarse de ambas subclases.
-5. **Relación incorrecta con la interfaz `Descargable`:** Se ha dibujado una línea continua (asociación) entre las subclases y `Descargable` en lugar de una **realización de interfaz** (flecha discontinua con triángulo hueco `..|>`).
-6. **Faltan métodos de acceso (`getters`):** Al encapsular los atributos en privado (`-`), la superclase debería incluir `getTitulo()` y `getDuracion()` para que las subclases puedan consultarlos.
+1. **`ContenidoMultimedia` no es abstracta:** El enunciado dice que no se pueden crear contenidos multimedia genéricos, pero está puesta como clase normal. Tiene que ser `abstract`.
+2. **El método `reproducir()` no es abstracto:** Como cada contenido se reproduce de una forma distinta, `reproducir()` en `ContenidoMultimedia` tiene que ser abstracto para obligar a `Cancion` y `Podcast` a implementarlo.
+3. **Falta de encapsulación:** En `ContenidoMultimedia`, `titulo` y `duracion` están públicos (`+`), cuando el enunciado pide que los atributos estén encapsulados. Deben ir en privado (`-`).
+4. **Atributos duplicados:** `Cancion` y `Podcast` vuelven a declarar `-titulo: String` y `-duracion: int`, pero ya los heredan de `ContenidoMultimedia`, así que sobran en las subclases.
+5. **Relación mal dibujada con `Descargable`:** Han puesto una línea continua normal hacia la interfaz `Descargable` en vez de una realización de interfaz (flecha discontinua con triángulo hueco `..|>`).
+6. **Faltan getters en la superclase:** Al poner `titulo` y `duracion` en privado en `ContenidoMultimedia`, hacen falta métodos públicos como `getTitulo()` y `getDuracion()` para poder consultarlos desde fuera o desde las subclases.
 
 ## Diagrama corregido (PlantUML)
 
