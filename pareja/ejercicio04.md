@@ -1,75 +1,58 @@
-@startuml
-skinparam classAttributeIconSize 0
 
-abstract class Videojuego {
-  - codigo: String
-  - titulo: String
-  - precio: double
-  - clasificacionEdades: int
-  + {abstract} calcularPrecioFinal(): double
-  + getCodigo(): String
-  + getTitulo(): String
-  + getPrecio(): double
-}
+# Ejercicio 4. Diseño de un sistema completo
 
-class VideojuegoDigital {
-  - tamanoGB: double
-  + calcularPrecioFinal(): double
-  + descargar(): void
-}
+## Plataforma de gestión de videojuegos
 
-class VideojuegoFisico {
-  - unidadesDisponibles: int
-  - costeEnvio: double
-  + calcularPrecioFinal(): double
-}
+### Clases concretas
 
-' Ampliacion voluntaria (Principio Open/Closed)
-class VideojuegoSuscripcion {
-  - cuotaMensual: double
-  - fechaRenovacion: LocalDate
-  + calcularPrecioFinal(): double
-}
+- VideojuegoDigital
+- VideojuegoFisico
+- VideojuegoSuscripcion
+- Usuario
+- Pedido
+- LineaPedido
+- ListaFavoritos
 
-interface Descargable {
-  + descargar(): void
-}
+### Clase abstracta
 
-class Usuario {
-  - nombre: String
-  - correo: String
-  - contrasena: String
-  + registrarse(): void
-  + iniciarSesion(): boolean
-}
+- Videojuego
 
-class Pedido {
-  - numeroIdentificativo: String
-  - fecha: LocalDate
-  - estado: String
-  + calcularTotal(): double
-}
+### Interfaz
 
-class LineaPedido {
-  - cantidad: int
-  - precioUnitario: double
-  + calcularSubtotal(): double
-}
+- Descargable
 
-class ListaFavoritos {
-  - nombre: String
-  + agregarVideojuego(v: Videojuego): void
-  + eliminarVideojuego(v: Videojuego): void
-}
+## Relaciones y multiplicidades
 
-Videojuego <|-- VideojuegoDigital
-Videojuego <|-- VideojuegoFisico
-Videojuego <|-- VideojuegoSuscripcion
-Descargable <|.. VideojuegoDigital
+| Clases | Relación | Multiplicidades |
+|---|---|---|
+| Usuario - Pedido | Asociación | 1 - 0..* |
+| Pedido - LineaPedido | Composición | 1 - 1..* |
+| LineaPedido - Videojuego | Asociación | 0..* - 1 |
+| Usuario - ListaFavoritos | Composición | 1 - 0..* |
+| ListaFavoritos - Videojuego | Agregación | 0..* - 0..* |
 
-Usuario "1" -- "0..*" Pedido : realiza >
-Pedido "1" *-- "1..*" LineaPedido : contiene >
-LineaPedido "0..*" --> "1" Videojuego : refiere a >
-Usuario "1" *-- "0..*" ListaFavoritos : crea >
-ListaFavoritos "0..*" o-- "0..*" Videojuego : incluye >
-@enduml
+## Justificación de las decisiones de diseño
+
+1. Videojuego es una clase abstracta porque no se pueden crear videojuegos genéricos y así podemos reutilizar los atributos comunes.
+
+2. Utilizamos la interfaz Descargable porque los videojuegos digitales tienen la funcionalidad de descargarse.
+
+3. Entre Pedido y LineaPedido utilizamos composición porque las líneas dependen del pedido y no pueden existir sin él.
+
+4. Entre ListaFavoritos y Videojuego utilizamos agregación porque al eliminar una lista los videojuegos siguen existiendo.
+
+5. Los atributos son privados para respetar la encapsulación.
+
+## Ampliación voluntaria
+
+Hemos añadido la clase VideojuegoSuscripcion, que hereda de Videojuego y contiene la cuota mensual y la fecha de renovación.
+
+Esto está relacionado con el principio Open/Closed de SOLID, porque podemos ampliar el sistema añadiendo una clase sin modificar innecesariamente las que ya existen.
+
+## Código PlantUML
+
+[Ver código del diagrama](../diagramas/ejercicio04.puml)
+
+## Diagrama UML
+
+![Diagrama de clases](../img/ejercicio04.png)
