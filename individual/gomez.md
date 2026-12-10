@@ -158,3 +158,28 @@ Un proyecto está formado por entre dos y cuatro alumnos. Cada alumno puede part
 classDiagram
 Proyecto "0..1" o-- "2..4" Alumno
 ```
+
+
+## Ejercicio 6. Reflexión final
+
+### 1. ¿Por qué habéis decidido que Videojuego sea una clase abstracta?
+
+Porque no queremos crear videojuegos genéricos, sino videojuegos físicos o digitales. Además, podemos reutilizar los atributos y métodos comunes.
+
+### 2. ¿Por qué Descargable es una interfaz y no una clase abstracta?
+
+Porque define una funcionalidad que pueden implementar distintas clases sin necesidad de heredar de una misma clase.
+
+### 3. ¿Qué relación existe entre Pedido y LineaPedido?
+
+Es una composición, porque las líneas de pedido no pueden existir sin su pedido. Cada pedido tiene una o varias líneas y cada línea pertenece a un único pedido.
+
+Las multiplicidades son 1 y 1..*.
+
+### 4. ¿Por qué ListaFavoritos y Videojuego no deberían relacionarse mediante composición?
+
+Porque si eliminamos una lista de favoritos, los videojuegos deben seguir existiendo. Por eso sería más adecuada una agregación.
+
+### 5. ¿Qué modificarías si un pedido pudiera pertenecer a varios usuarios?
+
+Cambiaría la multiplicidad del lado de Usuario de 1 a 1..*, ya que un pedido podría pertenecer a varios usuarios. La relación sería de muchos a muchos.
