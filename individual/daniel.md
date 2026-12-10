@@ -56,3 +56,61 @@ El método es público, recibe una cantidad de dinero de tipo double y devuelve 
 No, porque un coche no es un motor, sino que tiene uno. Lo correcto sería crear la clase Motor y añadirla dentro de la clase Coche como un atributo.
 
 
+## Ejercicio 3. 
+
+### A.
+
+- Clases: Factura y LíneaFactura.
+- Relación: Composición.
+- Cardinalidad: Una Factura contiene de 1 a muchos (1..*) líneas. Cada línea pertenece a una única factura (1).
+- Las líneas dependen de la factura y no pueden existir sin ella. Si se elimina la factura, también desaparecen sus líneas.
+
+### B.
+
+- Clases: Equipo y Jugador.
+- Relación: Agregación.
+- Cardinalidad: Un Equipo puede tener de 0 a muchos jugadores (0..*). Un Jugador puede pertenecer a 0 o 1 equipo (0..1).
+- Los jugadores pueden existir independientemente de un equipo, por lo que no dependen de él.
+
+### C.
+
+- Clases: Profesor y Alumno.
+- Relación: Asociación muchos a muchos.
+- Cardinalidad: Un Profesor puede tener 0 o muchos alumnos (0..). Un Alumno puede tener 0 o muchos profesores (0..).
+- Ambos pueden relacionarse con varios elementos del otro tipo y pueden existir sin estar relacionados.
+
+### D.
+
+- Clases: Impresora y Documento.
+- Relación: Dependencia.
+- Cardinalidad: No se establece una cardinalidad fija.
+- La impresora utiliza el documento como parámetro del método imprimir(), pero no lo guarda ni mantiene una relación permanente con él.
+
+### E.
+
+- Clases: PatineteEléctrico y TeléfonoMóvil. Interfaz: Recargable.
+- Relación: Implementación de interfaz.
+- Cardinalidad: No se aplica.
+- Ambas clases implementan las operaciones definidas en la interfaz Recargable.
+
+### F.
+
+- Clases: Película, Serie y ContenidoAudiovisual.
+- Relación: Herencia.
+- Cardinalidad: No se aplica.
+- Película y Serie son tipos específicos de ContenidoAudiovisual y heredan sus características.
+
+### G.
+
+- Clases: Usuario y Perfil.
+- Relación: Composición.
+- Cardinalidad: Un Usuario puede tener de 0 a 1 perfil (0..1). Cada Perfil pertenece a un único Usuario (1).
+- El perfil depende del usuario al que pertenece y no puede existir de forma independiente.
+
+### H.
+
+- Clases: Proyecto y Alumno.
+- Relación: Asociación muchos a muchos con restricciones de cardinalidad.
+- Cardinalidad: Un Proyecto debe tener entre 2 y 4 alumnos (2..4). Cada Alumno puede participar en 0 o 1 proyecto (0..1).
+- Cada proyecto necesita como mínimo dos alumnos y puede tener un máximo de cuatro. Y un alumno no puede participar en más de un proyecto.
+
