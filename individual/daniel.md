@@ -55,3 +55,4 @@ El método es público, recibe una cantidad de dinero de tipo double y devuelve 
 
 No, porque un coche no es un motor, sino que tiene uno. Lo correcto sería crear la clase Motor y añadirla dentro de la clase Coche como un atributo.
 
+
