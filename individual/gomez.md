@@ -62,3 +62,99 @@ No, depende de lo que representen. Por ejemplo, el color de un coche sería un a
 ### 12. ¿Es correcto que Coche herede de Motor?
 
 No, porque un coche no es un tipo de motor, sino que contiene un motor. Utilizaría una agregación si el motor puede existir independientemente del coche.
+
+
+## Ejercicio 3. Relaciones y cardinalidades
+
+### Caso A. Factura y LineaFactura
+
+**Relación:** Composición.
+
+Una factura tiene una o varias líneas. Cada línea pertenece a una única factura y si se elimina la factura también se eliminan sus líneas.
+
+```mermaid
+classDiagram
+Factura "1" *-- "1..*" LineaFactura
+```
+
+### Caso B. Equipo y Jugador
+
+**Relación:** Agregación.
+
+Un equipo puede tener varios jugadores o ninguno. Un jugador puede existir sin pertenecer a un equipo.
+
+```mermaid
+classDiagram
+Equipo "0..1" o-- "0..*" Jugador
+```
+
+### Caso C. Profesor y Alumno
+
+**Relación:** Asociación.
+
+Un profesor puede tener varios alumnos y un alumno varios profesores. Ambos pueden existir sin estar relacionados.
+
+```mermaid
+classDiagram
+Profesor "0..*" -- "0..*" Alumno
+```
+
+### Caso D. Impresora y Documento
+
+**Relación:** Dependencia.
+
+La impresora utiliza el documento para imprimirlo, pero no lo almacena.
+
+```mermaid
+classDiagram
+Impresora ..> Documento
+```
+
+### Caso E. PatineteElectrico y TelefonoMovil
+
+**Relación:** Realización.
+
+Las dos clases implementan la interfaz Recargable.
+
+```mermaid
+classDiagram
+class Recargable {
+    <<interface>>
+}
+PatineteElectrico ..|> Recargable
+TelefonoMovil ..|> Recargable
+```
+
+### Caso F. Pelicula y Serie
+
+**Relación:** Herencia.
+
+Una película y una serie son tipos de contenido audiovisual, por lo que heredan de esa clase.
+
+```mermaid
+classDiagram
+ContenidoAudiovisual <|-- Pelicula
+ContenidoAudiovisual <|-- Serie
+```
+
+### Caso G. Usuario y Perfil
+
+**Relación:** Asociación.
+
+Un usuario puede tener un perfil o ninguno, pero cada perfil pertenece a un único usuario.
+
+```mermaid
+classDiagram
+Usuario "1" -- "0..1" Perfil
+```
+
+### Caso H. Proyecto y Alumno
+
+**Relación:** Agregación.
+
+Un proyecto está formado por entre dos y cuatro alumnos. Cada alumno puede participar como máximo en un proyecto.
+
+```mermaid
+classDiagram
+Proyecto "0..1" o-- "2..4" Alumno
+```
